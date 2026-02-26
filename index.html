@@ -174,12 +174,47 @@
             font-size: 0.9rem;
         }
         
+        .framework-table {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .framework-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        
+        .framework-table th {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e94560;
+        }
+        
+        .framework-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .framework-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        
         @media (max-width: 768px) {
             .hero h1 {
                 font-size: 2.2rem;
             }
             .stat-number {
                 font-size: 2.2rem;
+            }
+            .framework-table {
+                font-size: 0.85rem;
+            }
+            .framework-table th,
+            .framework-table td {
+                padding: 10px;
             }
         }
     </style>
@@ -212,6 +247,53 @@
     </section>
     
     <section class="charts-section">
+        <div class="chart-container">
+            <h3 class="chart-title">📋 Procurement Frameworks Available to NHS Trusts</h3>
+            <div class="framework-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Framework</th>
+                            <th>Value</th>
+                            <th>Duration</th>
+                            <th>Suppliers</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>NHS SBS Teleradiology</strong></td>
+                            <td>£640M</td>
+                            <td>2023-2027</td>
+                            <td>10</td>
+                            <td>Standard needs, quick setup</td>
+                        </tr>
+                        <tr>
+                            <td><strong>National Framework</strong></td>
+                            <td>£50M</td>
+                            <td>2025-2029</td>
+                            <td>11</td>
+                            <td>Complex requirements</td>
+                        </tr>
+                        <tr>
+                            <td><strong>NHS Scotland</strong></td>
+                            <td>Undisclosed</td>
+                            <td>2025+</td>
+                            <td>Medica (lead)</td>
+                            <td>Scotland-specific</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CDC Framework</strong></td>
+                            <td>Part of £640M</td>
+                            <td>Ongoing</td>
+                            <td>Medica</td>
+                            <td>Community Diagnostic Centres</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
         <div class="chart-container">
             <h3 class="chart-title">📈 Outsourcing Spend Trend (2020-2024)</h3>
             <div class="chart-wrapper">
@@ -281,7 +363,7 @@
     
     <footer class="footer">
         <p>Research by Tommy | Prepared for Rene the Lobster | Data: 2020-2026</p>
-        <p><a href="nhs-radiology-report.pdf" style="color: #e94560;">Download PDF Report</a> | <a href="nhs-radiology-outsourcing.md" style="color: #e94560;">View Full Research</a></p>
+        <p><a href="nhs-radiology-report.pdf" style="color: #e94560;">Download PDF Report</a> | <a href="nhs-radiology-outsourcing.md" style="color: #e94560;">View Full Research</a> | <a href="procurement-frameworks.md" style="color: #e94560;">Procurement Frameworks</a></p>
     </footer>
     
     <script>
