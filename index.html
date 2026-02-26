@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHS Radiology Outsourcing | Data Visualization</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            line-height: 1.6;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #e94560 0%, #0f3460 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></svg>');
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .key-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(233, 69, 96, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #e94560;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        .charts-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .chart-container {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        .chart-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #fff;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+        }
+        
+        .insights {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 60px 20px;
+        }
+        
+        .insights-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .insights h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .insight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border-left: 4px solid #e94560;
+        }
+        
+        .insight-icon {
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+        
+        .insight-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        
+        .insight-text p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .stat-number {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>NHS Radiology Outsourcing</h1>
+            <p>A comprehensive analysis of external reporting services, workforce crisis, and market dynamics in NHS England (2020-2026)</p>
+        </div>
+    </section>
+    
+    <section class="key-stats">
+        <div class="stat-card">
+            <span class="stat-number">£216M</span>
+            <div class="stat-label">Outsourcing Spend in 2024<br><small>Doubled since pre-COVID</small></div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">29%</span>
+            <div class="stat-label">Current Radiologist Shortfall<br><small>1,953 consultants needed</small></div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">55%</span>
+            <div class="stat-label">NHS Trusts Using Medica<br><small>Market leader</small></div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">£230M</span>
+            <div class="stat-label">Negligence Claims Since 2020<br><small>2,100+ claims</small></div>
+        </div>
+    </section>
+    
+    <section class="charts-section">
+        <div class="chart-container">
+            <h3 class="chart-title">📈 Outsourcing Spend Trend (2020-2024)</h3>
+            <div class="chart-wrapper">
+                <canvas id="spendChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3 class="chart-title">📉 Workforce Shortfall Projection (2024-2029)</h3>
+            <div class="chart-wrapper">
+                <canvas id="workforceChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3 class="chart-title">🥧 Provider Market Share</h3>
+            <div class="chart-wrapper">
+                <canvas id="marketChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <h3 class="chart-title">💼 Major Framework Contracts (2023-2025)</h3>
+            <div class="chart-wrapper">
+                <canvas id="frameworkChart"></canvas>
+            </div>
+        </div>
+    </section>
+    
+    <section class="insights">
+        <div class="insights-content">
+            <h2>🔍 Key Insights</h2>
+            
+            <div class="insight-item">
+                <span class="insight-icon">⚠️</span>
+                <div class="insight-text">
+                    <h3>Unsustainable Dependency</h3>
+                    <p>With 55% of trusts relying on external providers and a 29% workforce shortfall growing to 39%, outsourcing has shifted from contingency to core service delivery.</p>
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <span class="insight-icon">💰</span>
+                <div class="insight-text">
+                    <h3>Escalating Costs</h3>
+                    <p>At £216 million annually (rising 25% year-on-year), outsourcing costs are becoming a significant drain—equivalent to 2,910 consultant radiologist salaries.</p>
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <span class="insight-icon">🏥</span>
+                <div class="insight-text">
+                    <h3>Quality Concerns</h3>
+                    <p>External reports often lack clinical context, require double-reading by NHS radiologists, and have contributed to £230M in negligence claims since 2020.</p>
+                </div>
+            </div>
+            
+            <div class="insight-item">
+                <span class="insight-icon">📊</span>
+                <div class="insight-text">
+                    <h3>Market Concentration</h3>
+                    <p>The Medica-Axon merger creates the UK's largest clinical reporting network, reducing competition and increasing systemic risk.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <p>Research by Tommy | Prepared for Rene the Lobster | Data: 2020-2026</p>
+        <p><a href="nhs-radiology-report.pdf" style="color: #e94560;">Download PDF Report</a> | <a href="nhs-radiology-outsourcing.md" style="color: #e94560;">View Full Research</a></p>
+    </footer>
+    
+    <script>
+        // Chart 1: Outsourcing Spend
+        const spendCtx = document.getElementById('spendChart').getContext('2d');
+        new Chart(spendCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Outsourcing Spend (£ Million)',
+                    data: [108, 130, 165, 173, 216],
+                    backgroundColor: 'rgba(233, 69, 96, 0.8)',
+                    borderColor: '#e94560',
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#fff' } }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#aaa', callback: v => '£' + v + 'M' },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#aaa' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+        
+        // Chart 2: Workforce Shortfall
+        const workforceCtx = document.getElementById('workforceChart').getContext('2d');
+        new Chart(workforceCtx, {
+            type: 'line',
+            data: {
+                labels: ['2024', '2025', '2026', '2027', '2028', '2029'],
+                datasets: [{
+                    label: 'Radiologist Shortfall (%)',
+                    data: [29, 31, 33, 35, 37, 39],
+                    borderColor: '#764ba2',
+                    backgroundColor: 'rgba(118, 75, 162, 0.2)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#764ba2',
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#fff' } }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: '#aaa', callback: v => v + '%' },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    x: {
+                        ticks: { color: '#aaa' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+        
+        // Chart 3: Market Share
+        const marketCtx = document.getElementById('marketChart').getContext('2d');
+        new Chart(marketCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Medica', 'Everlight', '4Ways', 'Hexarad', 'Others'],
+                datasets: [{
+                    data: [55, 20, 10, 8, 7],
+                    backgroundColor: [
+                        '#e94560',
+                        '#0f3460',
+                        '#533483',
+                        '#16213e',
+                        '#1a1a2e'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { color: '#fff', font: { size: 14 } }
+                    }
+                }
+            }
+        });
+        
+        // Chart 4: Framework Values
+        const frameworkCtx = document.getElementById('frameworkChart').getContext('2d');
+        new Chart(frameworkCtx, {
+            type: 'bar',
+            data: {
+                labels: ['SBS Teleradiology\n(2023-27)', 'Specialised Reporting\n(2025-28)', 'Reporting Services\n(2024-27)', 'National Framework\n(2025-29)'],
+                datasets: [{
+                    label: 'Contract Value (£ Million)',
+                    data: [640, 300, 250, 50],
+                    backgroundColor: [
+                        'rgba(233, 69, 96, 0.8)',
+                        'rgba(15, 52, 96, 0.8)',
+                        'rgba(83, 52, 131, 0.8)',
+                        'rgba(22, 33, 62, 0.8)'
+                    ],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#fff' } }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: '#aaa', callback: v => '£' + v + 'M' },
+                        grid: { color: 'rgba(255,255,255,0.1)' }
+                    },
+                    y: {
+                        ticks: { color: '#fff' },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
